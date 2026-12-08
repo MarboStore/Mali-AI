@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: mali-accounting-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python web_service.py
+    envVars:
+      - key: MCP_ENDPOINT
+        sync: false
+      - key: GOOGLE_SERVICE_ACCOUNT_JSON
+        sync: false

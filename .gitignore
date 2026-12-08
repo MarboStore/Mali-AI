@@ -1,0 +1,4 @@
+.env
+*.json
+*.xlsm
+__pycache__/
