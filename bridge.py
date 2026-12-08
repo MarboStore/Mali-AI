@@ -8,7 +8,8 @@ async def main():
     token=parse_qs(url.query).get("token", [""])[0]
     if url.scheme != "wss" or not url.hostname or not token or token in ("...", "********") or "..." in token or "*" in token:
         print("MCP configuration error: use complete wss endpoint from Xiaozhi", flush=True)
-        return
+        while True:
+            await asyncio.sleep(60)
     print("MCP endpoint format validated (credential hidden)", flush=True)
     delay=1
     while True:
